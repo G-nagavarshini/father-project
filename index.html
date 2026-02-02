@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Father Project Dashboard</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <div class="topbar">
+    <div class="logo">
+      🛒 <span>Father Project</span>
+    </div>
+
+    <div class="searchbox">
+      <input type="text" id="searchInput" placeholder="Search expenses..." />
+      <button>🔍</button>
+    </div>
+
+    <div class="topbar-right">
+      <a href="#">📊 Reports</a>
+      <a href="#">⚙️ Settings</a>
+      <div class="user">👨 Hello, Dad</div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <button class="active">🏠 Dashboard</button>
+      <button onclick="scrollToSection('addExpenseSection')">➕ Add Expense</button>
+      <button onclick="scrollToSection('recentSection')">📄 Expenses</button>
+      <button onclick="scrollToSection('incomeSection')">💰 Add Income</button>
+      <button onclick="scrollToSection('budgetSection')">🎯 Budget</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+      <!-- Month Selector -->
+      <div class="monthRow">
+        <h2>Dashboard</h2>
+        <select id="monthSelect"></select>
+      </div>
+
+      <!-- CARDS -->
+      <div class="cards">
+        <div class="card blue">
+          <p>Monthly Income</p>
+          <h1 id="incomeCard">₹ 0</h1>
+        </div>
+
+        <div class="card orange">
+          <p>Monthly Expenses</p>
+          <h1 id="expenseCard">₹ 0</h1>
+        </div>
+
+        <div class="card green">
+          <p>Current Savings</p>
+          <h1 id="savingsCard">₹ 0</h1>
+        </div>
+
+        <div class="card red">
+          <p>Top Spending</p>
+          <h2 id="topCategory">None</h2>
+          <h1 id="topAmount">₹ 0</h1>
+        </div>
+      </div>
+
+      <!-- BUDGET ALERT -->
+      <div class="budgetAlert" id="budgetAlertBox" style="display:none;">
+        <h3>❗ Budget Alert: Over Budget!</h3>
+        <p>You exceeded your monthly limit by <b id="overBudgetText">₹ 0</b></p>
+      </div>
+
+      <!-- WHERE YOUR MONEY WENT -->
+      <h3 class="sectionTitle">Where Your Money Went</h3>
+      <div class="categoryCards" id="categoryCards"></div>
+
+      <!-- ADD EXPENSE FORM -->
+      <div class="formBox" id="addExpenseSection">
+        <h3>Add Expense</h3>
+        <form id="expenseForm" action="javascript:void(0);">
+          <input type="date" name="date" required />
+          <select name="category" required>
+            <option value="">Select Category</option>
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+            <option>Medical</option>
+            <option>Rent</option>
+            <option>Education</option>
+          </select>
+          <input type="number" name="amount" placeholder="Amount" required />
+          <input type="text" name="note" placeholder="Note (optional)" />
+          <button type="submit">Add Expense</button>
+        </form>
+      </div>
+
+      <!-- ADD INCOME FORM -->
+      <div class="formBox" id="incomeSection">
+        <h3>Add Income</h3>
+        <form id="incomeForm" action="javascript:void(0);">
+          <input type="text" name="month" id="incomeMonth" readonly />
+          <input type="number" name="amount" placeholder="Income Amount" required />
+          <input type="text" name="source" placeholder="Source (Salary/Business)" />
+          <button type="submit">Add Income</button>
+        </form>
+      </div>
+
+      <!-- SET BUDGET -->
+      <div class="formBox" id="budgetSection">
+        <h3>Set Monthly Budget</h3>
+        <form id="budgetForm" action="javascript:void(0);">
+          <input type="text" name="month" id="budgetMonth" readonly />
+          <input type="number" name="limit_amount" placeholder="Budget Limit" required />
+          <button type="submit">Set Budget</button>
+        </form>
+      </div>
+
+      <!-- RECENT EXPENSES -->
+      <div class="tableBox" id="recentSection">
+        <h3>Recent Expenses</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody id="recentExpenses"></tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>

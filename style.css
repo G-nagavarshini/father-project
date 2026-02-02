@@ -1,0 +1,209 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f4f6;
+}
+
+.topbar {
+  background: #0f2c4c;
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.searchbox {
+  display: flex;
+  width: 40%;
+}
+
+.searchbox input {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  outline: none;
+  border-radius: 5px 0 0 5px;
+}
+
+.searchbox button {
+  padding: 10px 14px;
+  border: none;
+  background: #f7b500;
+  border-radius: 0 5px 5px 0;
+  cursor: pointer;
+}
+
+.topbar-right a {
+  color: white;
+  text-decoration: none;
+  margin-right: 15px;
+}
+
+.user {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  padding: 8px 12px;
+  border-radius: 20px;
+}
+
+.container {
+  display: flex;
+}
+
+.sidebar {
+  width: 220px;
+  background: white;
+  height: calc(100vh - 55px);
+  padding: 15px;
+  box-shadow: 2px 0px 8px rgba(0,0,0,0.1);
+}
+
+.sidebar button {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: none;
+  background: #f3f4f6;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.sidebar button.active {
+  background: #dbeafe;
+  font-weight: bold;
+}
+
+.main {
+  flex: 1;
+  padding: 20px;
+}
+
+.monthRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.monthRow select {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.card {
+  padding: 18px;
+  border-radius: 15px;
+  color: white;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.card p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.card h1 {
+  margin: 10px 0 0;
+  font-size: 28px;
+}
+
+.card h2 {
+  margin: 8px 0 0;
+}
+
+.blue { background: #2f80ed; }
+.orange { background: #f2994a; }
+.green { background: #27ae60; }
+.red { background: #eb5757; }
+
+.budgetAlert {
+  margin-top: 15px;
+  padding: 15px;
+  background: white;
+  border-left: 6px solid red;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+.sectionTitle {
+  margin-top: 25px;
+}
+
+.categoryCards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.catCard {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  text-align: center;
+  font-weight: bold;
+}
+
+.formBox {
+  background: white;
+  padding: 18px;
+  margin-top: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+.formBox form {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.formBox input, .formBox select {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.formBox button {
+  background: #0f2c4c;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.tableBox {
+  background: white;
+  padding: 18px;
+  margin-top: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
